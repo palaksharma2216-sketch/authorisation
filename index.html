@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palak Sharma | Secure Login & Registration Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-guest">
+
+  <!-- ================= HEADER / NAVBAR (top of every page) ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#landing" class="brand" aria-label="Palak Sharma - Home">
+        <span class="brand-name">Palak Sharma</span>
+        <span class="brand-tag">Secure Login Portal</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-links" id="mainNav">
+        <a href="#landing" class="nav-link" data-view="landing">Home</a>
+        <a href="#register" class="nav-link guest-only" data-view="register">Register</a>
+        <a href="#login" class="nav-link guest-only" data-view="login">Login</a>
+        <a href="#dashboard" class="nav-link auth-only" data-view="dashboard">Dashboard</a>
+        <a href="#profile" class="nav-link auth-only" data-view="profile">Profile</a>
+        <a href="#admin" class="nav-link admin-only" data-view="admin">Admin</a>
+        <button class="btn btn-outline btn-small auth-only" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= 1. LANDING PAGE ================= -->
+    <section class="view active" id="view-landing">
+      <div class="hero">
+        <div class="container hero-inner">
+          <p class="hero-name">Palak Sharma</p>
+          <span class="badge">Secure Authentication Portal</span>
+          <h1>Secure Login &amp; Registration Portal</h1>
+          <p class="hero-text">
+            A full-stack authentication system built with Express.js and MongoDB.
+            Passwords are hashed with bcrypt, sessions use short-lived JWT tokens,
+            and access is controlled through user and admin roles.
+          </p>
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary">Get Started</a>
+            <a href="#login" class="btn btn-outline">Login</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container features">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Encrypted Passwords</h3>
+          <p>Passwords are hashed with bcrypt before they are stored in MongoDB.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎫</div>
+          <h3>JWT Authentication</h3>
+          <p>Login issues a short-lived token that protects every private route.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Role-Based Access</h3>
+          <p>Admins can manage users. Regular users only see their own dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. REGISTER ================= -->
+    <section class="view" id="view-register">
+      <div class="container narrow">
+        <div class="card form-card">
+          <h2>Create an Account</h2>
+          <p class="muted">Register with your name, email and password.</p>
+
+          <div class="message" id="registerMessage" hidden></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="regName">Full Name</label>
+              <input type="text" id="regName" placeholder="Your full name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" placeholder="At least 6 characters" autocomplete="new-password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Register</button>
+          </form>
+
+          <p class="muted center">Already registered? <a href="#login">Login here</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. LOGIN ================= -->
+    <section class="view" id="view-login">
+      <div class="container narrow">
+        <div class="card form-card">
+          <h2>Welcome Back</h2>
+          <p class="muted">Login with your email and password.</p>
+
+          <div class="message" id="loginMessage" hidden></div>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Login</button>
+          </form>
+
+          <p class="muted center">New here? <a href="#register">Create an account</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. DASHBOARD (PROTECTED) ================= -->
+    <section class="view" id="view-dashboard">
+      <div class="container">
+        <div class="card welcome-card">
+          <h2>Welcome, <span id="welcomeName">User</span> 👋</h2>
+          <p class="muted">You are logged in. This page is protected by JWT authentication.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Your Role</span>
+            <span class="stat-value" id="dashRole">user</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Email</span>
+            <span class="stat-value small" id="dashEmail">-</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Session</span>
+            <span class="stat-value small">JWT valid for 1 hour</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Actions</h3>
+          <div class="action-row">
+            <a href="#profile" class="btn btn-primary">View Profile</a>
+            <a href="#admin" class="btn btn-outline admin-only">Open Admin Panel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. PROFILE (PROTECTED) ================= -->
+    <section class="view" id="view-profile">
+      <div class="container narrow">
+        <div class="card">
+          <h2>My Profile</h2>
+          <div class="profile-list">
+            <div class="profile-row"><span>Name</span><strong id="profileName">-</strong></div>
+            <div class="profile-row"><span>Email</span><strong id="profileEmail">-</strong></div>
+            <div class="profile-row"><span>Role</span><strong id="profileRole">-</strong></div>
+            <div class="profile-row"><span>Member Since</span><strong id="profileJoined">-</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. ADMIN DASHBOARD (ADMIN ONLY) ================= -->
+    <section class="view" id="view-admin">
+      <div class="container">
+        <div class="card">
+          <div class="admin-header">
+            <div>
+              <h2>Admin Dashboard</h2>
+              <p class="muted">Role-based access: only users with the <strong>admin</strong> role can see this page.</p>
+            </div>
+            <button class="btn btn-outline btn-small" id="refreshUsersBtn">Refresh</button>
+          </div>
+
+          <div class="message" id="adminMessage" hidden></div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="5" class="center muted">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-dev">Developed by <span class="accent-name">Palak Sharma</span></p>
+      <p class="muted">Secure Login &amp; Registration Portal · Express.js · MongoDB · JWT</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
